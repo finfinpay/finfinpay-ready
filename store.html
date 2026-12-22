@@ -1,0 +1,7 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>시험용 저장소 연결</title></head><body><script src="localdb.js"></script><script>
+const FROM='https://admin.finfinpay.com', st=window.finLocalStore;
+addEventListener('message',e=>{ if(e.origin!==FROM||!e.data||e.data.fin!==1) return; let r;
+  try{ r={fin:1,n:e.data.n,ok:true,data:st.op(e.data)} }catch(x){ r={fin:1,n:e.data.n,ok:false} } e.source.postMessage(r,FROM); });
+addEventListener('storage',e=>{ if(e.key===st.KEY) parent.postMessage({fin:1,changed:1},FROM); });
+if(parent!==window) parent.postMessage({fin:1,ready:1},FROM);
+</script></body></html>
