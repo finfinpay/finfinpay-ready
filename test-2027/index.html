@@ -1650,7 +1650,7 @@ footer.site{background:#F7F9FD}footer.site .wrap{padding-block:44px 72px;font-si
 /* 초기화면 장면(7초 반복): 카드에 빛이 스침 → 빛줄기가 계좌로 흐름 → 금액이 올라가며 '입금 완료' */
 {
 const cv=document.getElementById('nSky'), g=cv.getContext('2d'), art=cv.parentElement, card=document.getElementById('nCard'), acct=document.getElementById('nAcct'), amt=document.getElementById('nAmt'), LOOP=7;
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches; // 기기에서 '애니메이션 줄이기'를 켰으면 카드·구름은 가만히 두고 빛과 금액만 움직임
 let W=0,H=0,U=1,seen=true,raf=0,last=0,shown='';
 const rnd=s=>()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
 const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x, sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
@@ -1673,12 +1673,12 @@ const dots=(r=>Array.from({length:26},()=>({o:r()*.34,n:(r()-.5)*2,s:.8+r()*1.9,
 function size(){const b=cv.getBoundingClientRect();if(!b.width)return false;const d=Math.min(devicePixelRatio||1,1.6),w=Math.round(b.width*d),h=Math.round(b.height*d);
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;W=b.width;H=b.height;U=innerWidth<=900?Math.min(W/520,H/520):cl(Math.min(W/960,H/740),.5,1.5);art.style.setProperty('--u',U+'px')}
   g.setTransform(d,0,0,d,0,0);return true}
-function draw(t){ if(!size())return; const c=t%LOOP, m=innerWidth<=900, a=t/LOOP*Math.PI*2;
+function draw(t){ if(!size())return; const c=t%LOOP, m=innerWidth<=900, a=still?0:t/LOOP*Math.PI*2, sky=still?0:t;
   const cx=W*(m?.4:.53),cy=H*(m?.33:.3)+Math.sin(a)*7*U, ax=W*(m?.65:.77),ay=H*(m?.77:.73)+Math.sin(a+1.3)*6*U;
   const go=sm(.9,2.7,c), k=sm(2.6,3,c)*(1-sm(6.5,6.95,c)), live=sm(.7,1.1,c)*(1-sm(3.1,4,c));
   const q=g.createLinearGradient(W*.75,0,W*.45,H);q.addColorStop(0,'#2F78EE');q.addColorStop(.55,'#74B0FF');q.addColorStop(1,'#E4F1FF');g.fillStyle=q;g.fillRect(0,0,W,H);
   halo(W*.98,-H*.02,H*.62,'255,255,255',.75);
-  strip(far,H*.34,H*.78,t*W*.006+90,.75);
+  strip(far,H*.34,H*.78,sky*W*.006+90,.75);
   halo(ax,ay,300*U,'255,255,255',.35+.4*k);
   // 빛줄기
   const P=[[cx+150*U,cy-10*U],[cx+(m?300:430)*U,cy-(m?30:70)*U],[ax+(m?150:215)*U,ay-(m?250:330)*U],[ax+(m?70:40)*U,ay-70*U]];
@@ -1689,21 +1689,20 @@ function draw(t){ if(!size())return; const c=t%LOOP, m=innerWidth<=900, a=t/LOOP
   for(const d of dots){const u=go*1.34-d.o;if(u<=0||u>=1)continue;const p=bez(P,u),z=Math.sin(u*Math.PI),y=p[1]+d.n*24*U*z+Math.sin(a*3+d.w)*4*U,x=p[0]+d.n*22*U*z;halo(x,y,d.s*7*U,'255,255,255',.75*live);g.fillStyle=`rgba(255,255,255,${live})`;g.beginPath();g.arc(x,y,d.s*1.5*U,0,7);g.fill()}
   if(go>.01&&go<.995){const p=bez(P,go);halo(p[0],p[1],62*U,'255,255,255',.95)}
   g.restore();
-  strip(bank,H*.56,H*.52,t*W*.009,1);
+  strip(bank,H*.56,H*.52,sky*W*.009,1);
   const cw=372*U,ch=234*U;
   card.style.transform=`translate(${cx-cw/2}px,${cy-ch/2}px) perspective(${1100*U}px) rotateX(${12+Math.sin(a)*2}deg) rotateY(${-17+Math.cos(a)*3}deg) rotateZ(-7deg)`;
   card.style.setProperty('--g',-1.4+sm(.1,1.3,c)*6);
   const hh=acct.offsetHeight;
-  acct.style.transform=`translate(${ax-150*U}px,${ay-hh/2}px) perspective(${1200*U}px) rotateX(5deg) rotateY(-9deg) scale(${1+.03*Math.sin(cl((c-2.6)/.6)*Math.PI)})`;
+  acct.style.transform=`translate(${ax-150*U}px,${ay-hh/2}px) perspective(${1200*U}px) rotateX(5deg) rotateY(-9deg) scale(${1+(still?0:.03)*Math.sin(cl((c-2.6)/.6)*Math.PI)})`;
   acct.style.setProperty('--k',k);acct.style.setProperty('--p',.8+.2*k+.1*Math.sin(cl((c-2.65)/.45)*Math.PI));
   const v=c<2.55||c>6.95?0:Math.round(300000*(1-Math.pow(1-cl((c-2.55)/.9),3))/1000)*1000, s=v.toLocaleString('ko-KR')+'원'; if(s!==shown)amt.textContent=shown=s;
 }
 window.nSkyDraw=draw;
 const t0=performance.now();
-const tick=n=>{raf=0;if(!seen||document.hidden)return;if(n-last>15){last=n;draw((n-t0)/1000)}raf=requestAnimationFrame(tick)}, run=()=>{if(!raf&&!still)raf=requestAnimationFrame(tick)};
-draw(still?4.2:0);
-if(still)new ResizeObserver(()=>draw(4.2)).observe(cv);
-else{new IntersectionObserver(a=>{seen=a[a.length-1].isIntersecting;run()}).observe(cv);document.addEventListener('visibilitychange',run);run()}
+const tick=n=>{raf=0;if(!seen||document.hidden)return;if(n-last>15){last=n;draw((n-t0)/1000)}raf=requestAnimationFrame(tick)}, run=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+draw(0);
+{new IntersectionObserver(a=>{seen=a[a.length-1].isIntersecting;run()}).observe(cv);document.addEventListener('visibilitychange',run);run()}
 }
 </script>
 <!-- /카드→계좌 장면 -->
