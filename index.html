@@ -1620,7 +1620,8 @@ footer.site{background:#F7F9FD}footer.site .wrap{padding-block:44px 72px;font-si
 .ft-a{align-items:center;padding-bottom:26px;border-bottom:1px solid var(--line)}
 .ft-a nav{display:flex;flex-wrap:wrap;gap:2px 26px}.ft-a nav a{color:#36425C;text-decoration:none;font-weight:600;padding:8px 0}
 .ft-b{padding-top:24px}.ft-b a{color:var(--muted);text-decoration:none;margin-right:22px}.ft-b a b{color:var(--fg)}.ft-b p+p{margin-top:6px}
-.ft-tel{text-align:right}.ft-tel strong{font-size:23px;color:var(--fg);margin-left:8px}
+.ft-l{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
+.ft-tel{text-align:right;line-height:1.3}.ft-b .ft-tel p+p{margin-top:0}.ft-tel strong{font-size:23px;color:var(--fg);margin-left:8px}
 @media (max-width:700px){.ft-tel{text-align:left}footer.site .wrap{padding-bottom:100px}}
 .view{scroll-margin-top:400px}
 .field input[type=password]{width:100%;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;outline:none}
@@ -1712,8 +1713,8 @@ draw(0);
 
 <footer class="site">
   <div class="wrap">
-    <div class="ft-a"><b class="foot-brand">FinFin <em>Pay</em></b><nav aria-label="바로가기"><a href="#lookup">신청 조회</a><a href="#notices">공지사항</a><a href="#faq">자주 묻는 질문</a><a href="#guide">이용안내</a><a href="#partner">대리점 모집</a></nav></div>
-    <div class="ft-b"><div><p><a href="#terms">이용약관</a><a href="#privacy"><b>개인정보처리방침</b></a></p><p>㈜케이핀 · 사업자등록번호 597-87-00470 · 통신판매업 제2026-서울강남-01967호</p></div><div class="ft-tel"><p>고객상담 <strong class="cs-tel">0000-0000</strong></p><p>평일 09:00–18:00</p></div></div>
+    <div class="ft-a"><div class="ft-l"><b class="foot-brand">FinFin <em>Pay</em></b><span>통신판매업 제2026-서울강남-01967호</span></div><nav aria-label="바로가기"><a href="#lookup">신청 조회</a><a href="#notices">공지사항</a><a href="#faq">자주 묻는 질문</a><a href="#guide">이용안내</a><a href="#partner">대리점 모집</a></nav></div>
+    <div class="ft-b"><div><p><a href="#terms">이용약관</a><a href="#privacy"><b>개인정보처리방침</b></a></p></div><div class="ft-tel"><p>고객상담 <strong class="cs-tel">0000-0000</strong></p><p>(평일 09:00~18:00)</p></div></div>
   </div>
 </footer>
 
