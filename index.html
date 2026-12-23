@@ -845,7 +845,7 @@ window.SITE = {
       <article><div class="im"><img src="goods/aud-live.jpg" alt="" loading="lazy"></div><h3>라이브 방송 판매</h3><p>방송 중 댓글이나 채팅에 결제 링크를 남겨 바로 주문을 받고 싶은 분.</p></article>
       <article><div class="im"><img src="goods/aud-creator.jpg" alt="" loading="lazy"></div><h3>크리에이터</h3><p>영상이나 채널에 링크를 올려 후원금과 강의료를 카드로 받고 싶은 분.</p></article>
     </div></section></div>
-  <section class="pt-w pt-sec" style="padding-bottom:0"><h2>판매 물품</h2><p class="sub">대리점이 골라서 팔 수 있는 위탁 판매 상품이에요. <span class="ex-tag">아래 사진과 가격은 화면 확인용 예시입니다.</span></p>
+  <section class="pt-w pt-sec" id="ptGoodsSec" style="padding-bottom:0"><h2>판매 물품</h2><p class="sub">대리점이 골라서 팔 수 있는 위탁 판매 상품이에요. <span class="ex-tag">아래 사진과 가격은 화면 확인용 예시입니다.</span></p>
     <ul class="pt-4" id="ptGoods"><li><div class="im"><img src="goods/cosmetic.jpg" alt="기초 화장품 3종 세트" width="600" height="600" loading="lazy"></div><b>기초 화장품 3종 세트</b><p class="pr"><span>도매가</span><em>72,000원</em></p><p class="pr"><span>소비자가</span><strong>480,000원</strong></p></li><li><div class="im"><img src="goods/supplement.jpg" alt="건강식품 캡슐" width="600" height="600" loading="lazy"></div><b>건강식품 캡슐</b><p class="pr"><span>도매가</span><em>69,000원</em></p><p class="pr"><span>소비자가</span><strong>498,000원</strong></p></li><li><div class="im"><img src="goods/bag.jpg" alt="미니 가죽 토트백" width="600" height="600" loading="lazy"></div><b>미니 가죽 토트백</b><p class="pr"><span>도매가</span><em>89,000원</em></p><p class="pr"><span>소비자가</span><strong>528,000원</strong></p></li><li><div class="im"><img src="goods/leather.jpg" alt="가죽 잡화 세트" width="600" height="600" loading="lazy"></div><b>가죽 잡화 세트</b><p class="pr"><span>도매가</span><em>98,000원</em></p><p class="pr"><span>소비자가</span><strong>549,000원</strong></p></li></ul></section>
   <section class="pt-w pt-sec pt-ben" id="ptBenefits">
     <div><p class="kick">셀러 혜택</p><h2>파는 일에만 집중하세요.<br>나머지는 함께할게요.</h2><a class="n-more" href="#partnerapply">대리점 상담 신청 <span aria-hidden="true">→</span></a></div>
@@ -1417,7 +1417,7 @@ header.site .wrap,.demo-bar .wrap,footer.site .wrap{max-width:none;padding-inlin
         <div class="n-tag">상품 등록</div>
         <h2><span>한 번 등록해 두면,</span><span>다음 청구는 더 빠르게.</span></h2>
         <p>자주 파는 상품과 단가를 저장해 두세요.<br>다음부터는 상품을 골라 청구서에 바로 넣을 수 있어요.</p>
-        <a class="n-more" href="#guide">상품 등록 알아보기 <span aria-hidden="true">→</span></a>
+        <a class="n-more go-goods" href="#partner">상품 보기 <span aria-hidden="true">→</span></a>
       </div>
       <div class="n-pic">
         <div class="n-prod" aria-hidden="true">
@@ -1430,7 +1430,7 @@ header.site .wrap,.demo-bar .wrap,footer.site .wrap{max-width:none;padding-inlin
             <div class="t"><dt>합계</dt><dd>480,000원</dd></div>
           </dl>
           <span class="lab">자주 팔리는 상품</span>
-          <div class="chips"><span>화장품 세트</span><span>잡화 세트</span><span>건강식품</span></div>
+          <div class="chips"><span>화장품</span><span>잡화</span><span>건강식품</span></div>
           <div class="go">청구서에 넣기</div>
         </div>
       </div>
@@ -1504,7 +1504,7 @@ nav.main a.n-sub{margin-left:12px;color:var(--muted)}
 .n-prod dl{margin:2px 0 4px;display:grid;gap:8px;background:#F3F6FC;border-radius:12px;padding:14px}
 .n-prod dl div{display:flex;justify-content:space-between;font-size:14.5px}.n-prod dt{color:#5A6782}.n-prod dd{margin:0;font-family:var(--f-num);font-weight:600}
 .n-prod dl div.t{border-top:1px dashed #C9D2E4;padding-top:8px;font-size:16px}.n-prod dl div.t dd{color:#1A4FE6}
-.n-prod .chips{margin:0;display:flex;flex-wrap:wrap;gap:6px}.n-prod .chips span{font-size:13px;border:1px solid #DCE3F0;border-radius:999px;padding:5px 11px;color:#2E3B57}
+.n-prod .chips{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.n-prod .chips span{text-align:center;white-space:nowrap;font-size:14px;border:1px solid #DCE3F0;border-radius:999px;padding:5px 11px;color:#2E3B57}
 .n-prod .go{height:46px;border-radius:12px;background:#1A4FE6;color:#fff;display:grid;place-items:center;font-weight:700;margin-top:4px}
 .n-scr .wait{font-style:normal;font-weight:700;color:#C2620A;background:#FFF1E0;border-radius:999px;padding:2px 9px;font-size:12.5px}
 .n-scr .cta{display:flex!important;align-items:center;justify-content:center;gap:8px}
@@ -1520,6 +1520,7 @@ nav.main a.n-sub{margin-left:12px;color:var(--muted)}
 .n-chart .bars i.on s{color:#1A4FE6;font-weight:700}
 </style>
 <script>
+document.addEventListener('click',e=>{const a=e.target.closest('a.go-goods');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();location.hash='#partner';setTimeout(()=>{const t=document.getElementById('ptGoodsSec');if(t)t.scrollIntoView({block:'start'})},120);});
 document.addEventListener('click',e=>{const a=e.target.closest('a.go-svc');if(!a)return;e.preventDefault();const h=location.hash;if(h&&h!=='#home')location.hash='#home';setTimeout(()=>{const t=document.getElementById('nSvc');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},h&&h!=='#home'?80:0);});
 </script>
 <style>
